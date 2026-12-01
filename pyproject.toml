@@ -1,0 +1,35 @@
+[tool.ruff]
+line-length = 120
+# Skip rules
+lint.ignore = ["DTZ001", "DTZ002", "DTZ007", "DTZ005", "E722", "DTZ011", "BLE001", "C408", "C401", "C403", "RUF015", "TRY201"]
+
+[project]
+name = "rag-pipeline-hybrid-search"
+version = "1.0.0"
+requires-python = "==3.14.10" # Use python 3.14.10 for compatibility with langchain-docling
+description = "Production-ready rag pipeline for hybrid search"
+dependencies = [
+    "psycopg2-binary >=2.9.10",
+    "boto3 >=1.26.0",
+    "pytest >=7.0.0",
+    "pytest-cov >=4.0.0",
+    "pytest-mock >=3.10.0",
+    "pytest-xdist >=3.0.0",
+    "coverage >=7.0.0",
+    "pytest-clarity >=1.0.0",
+    "pytest-sugar >=0.9.0",
+    "ruff==0.16.2",
+    "cython==3.2.9",
+    "pydantic-settings==2.3.0",
+    "cachetools==5.4.0",
+    "pandas>=3.0.5",
+    "numpy>=2.5.2",
+    "sqlalchemy",
+    "unstructured",
+    "pyclipper",
+    "langchain-docling",
+    "langchain-core",
+    "docling>=2.95.0",
+    "langchain-text-splitters>=1.2.0",
+    "beautifulsoup4>=4.12.0",
+]
