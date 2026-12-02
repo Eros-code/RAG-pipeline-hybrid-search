@@ -5,7 +5,8 @@ from pathlib import Path
 from typing import Optional, List
 from bs4 import BeautifulSoup
 from langchain_docling import DoclingLoader
-from langchain_text_splitters import MarkdownHeaderTextSplitter, RecursiveCharacterTextSplitter
+from langchain_text_splitters import MarkdownHeaderTextSplitter
+from chunking_strategy import ChunkingStrategy
 
 logger = logging.getLogger(__name__)
 
@@ -34,7 +35,13 @@ class DocumentLoader:
 
 	SUPPORTED_FORMATS = {".pdf", ".html", ".md", ".txt", ".markdown"}
 
-	def __init__(self, chunk_size: int = 1024, chunk_overlap: int = 128):
+	def __init__(
+		self,
+		chunk_size: int = 1024,
+		chunk_overlap: int = 128,
+		chunking_strategy: str = "structure",
+		embedding_model=None,
+	):
 		"""Initialize loader with chunking parameters."""
 		self.chunk_size = chunk_size
 		self.chunk_overlap = chunk_overlap
@@ -45,9 +52,11 @@ class DocumentLoader:
 				("###", "H3"),
 			],
 		)
-		self.text_splitter = RecursiveCharacterTextSplitter(
+		self.chunker = ChunkingStrategy(
+			strategy=chunking_strategy,
 			chunk_size=chunk_size,
 			chunk_overlap=chunk_overlap,
+			embedding_model=embedding_model,
 		)
 
 	def load(self, file_path: str | Path) -> List[Document]:
@@ -152,8 +161,8 @@ class DocumentLoader:
 
 			results = []
 			for section_heading, section_content in sections:
-				# Further split long sections by chunk size
-				chunks = self.text_splitter.split_text(section_content)
+				# Further split long sections using configured chunking strategy
+				chunks = self.chunker.chunk_text(section_content)
 				for chunk in chunks:
 					if chunk.strip():
 						results.append(Document(

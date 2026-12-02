@@ -18,6 +18,15 @@ A production-grade Retrieval-Augmented Generation system that ingests a company�
 | API             | FastAPI                       | Async-native, production-grade   |
 | Containerization| Docker                        | Reproducible deployment          |
 
+## Chunking strategies:
+
+| Strategy | Use Case | Splits On | Speed | Quality | Cost |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Fixed** | Fast retrieval when speed > quality | Fixed character boundaries | ⚡ Fastest | ⭐ Low (may break sentences) | 💰 Lowest (fewer embeddings) |
+| **Recursive** | General-purpose RAG (default for most cases) | Progressively smaller boundaries (\n\n → \n → . → space) | ⚡⚡ Fast | ⭐⭐⭐ High (respects logic) | 💰 Medium |
+| **Structure** | Document-aware retrieval (preserves hierarchy) | Sentence/paragraph boundaries without embeddings | ⚡⚡ Medium | ⭐⭐⭐⭐ Very high (respects semantics) | 💰 Low-Medium |
+| **Semantic** | Maximum relevance (best retrieval quality) | Embedding-based similarity clustering | 🐢 Slower | ⭐⭐⭐⭐⭐ Highest (groups by meaning) | 💰💰 Highest (requires embeddings) |
+
 
 ## Testing:
 
