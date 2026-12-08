@@ -27,6 +27,16 @@ A production-grade Retrieval-Augmented Generation system that ingests a company�
 | **Structure** | Document-aware retrieval (preserves hierarchy) | Sentence/paragraph boundaries without embeddings | ⚡⚡ Medium | ⭐⭐⭐⭐ Very high (respects semantics) | 💰 Low-Medium |
 | **Semantic** | Maximum relevance (best retrieval quality) | Embedding-based similarity clustering | 🐢 Slower | ⭐⭐⭐⭐⭐ Highest (groups by meaning) | 💰💰 Highest (requires embeddings) |
 
+## Retrieval methods:
+
+| Method | Type | Use Case | Speed | Quality | Best For |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Dense** | Vector similarity | Semantic/conceptual search | ⚡⚡ Fast | ⭐⭐⭐⭐ High (meaning-based) | Topic relevance, paraphrasing, related concepts |
+| **Sparse** | BM25 keyword matching | Exact phrase/term search | ⚡ Fastest | ⭐⭐⭐ Medium (keyword precision) | Exact matches, technical terms, acronyms |
+| **Hybrid** (Recommended) | Dense + Sparse (RRF) | Combined semantic + keyword | ⚡⚡ Fast | ⭐⭐⭐⭐⭐ Highest (both signals) | Production RAG, general-purpose search |
+
+
+**RRF Formula:** `final_score = weights[0] / (rank_dense + rrf_k) + weights[1] / (rank_sparse + rrf_k)`
 
 ## Testing:
 
@@ -34,6 +44,14 @@ A production-grade Retrieval-Augmented Generation system that ingests a company�
 uv run pytest
 ```
 
-References: 
-- Bashi Smith https://www.youtube.com/watch?v=6RADVVSDZK8
-- Bashi Smith https://drive.google.com/drive/u/0/folders/1juyW1jEWgVNw12la8twx53PhwMhkrnK3 pages 16 - 19
+## References:
+
+### Retrieval Methods
+- ChromaDB Hybrid Search: https://docs.trychroma.com/guides/improving-retrieval/hybrid-search
+- Reciprocal Rank Fusion (RRF): https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf
+- BM25 Algorithm (Okapi BM25): https://en.wikipedia.org/wiki/Okapi_BM25
+- rank-bm25 library: https://github.com/dorianbrown/rank_bm25
+
+### General RAG
+- Bashi Smith (Tutorial): https://www.youtube.com/watch?v=6RADVVSDZK8
+- Bashi Smith (Resources): https://drive.google.com/drive/u/0/folders/1juyW1jEWgVNw12la8twx53PhwMhkrnK3 (pages 16-19)
