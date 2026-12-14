@@ -2,42 +2,29 @@ import logging
 import numpy as np
 from dataclasses import dataclass
 from typing import Optional
-from chromadb.api.types import EmbeddingFunction
 from rank_bm25 import BM25Okapi
 
 logger = logging.getLogger(__name__)
 
 
-class BM25EmbeddingWrapper(EmbeddingFunction):
-	"""Wraps BM25 scores as embeddings for ChromaDB compatibility."""
+class SparseBM25Index:
+    """In-memory BM25 index, rebuilt at startup from the same documents."""
 
-	def __init__(self, documents: list[str]):
-		"""Initialize with documents to build BM25 index."""
-		if documents:
-			tokenized = [doc.lower().split() for doc in documents]
-			self.bm25 = BM25Okapi(tokenized)
-		else:
-			self.bm25 = None
+    def __init__(self, documents: list[str], ids: list[str] | None = None) -> None:
+        self.documents = documents
+        self.ids = ids or [f"doc_{i}" for i in range(len(documents))]
+        self.bm25 = BM25Okapi([d.lower().split() for d in documents])
 
-	def __call__(self, input):
-		"""Return BM25 scores as single-dimension embeddings."""
-		if self.bm25 is None:
-			if isinstance(input, str):
-				return [[0.0]]
-			else:
-				return [[0.0] for _ in input]
+    def retrieve(self, query: str, top_k: int) -> list[dict]:
+        """Score every document directly with get_scores and return the top_k."""
+        scores = np.asarray(self.bm25.get_scores(query.lower().split()))
+        # Stable sort on -scores: descending, and all-zero scores fall back to rank order.
+        top = np.argsort(-scores, kind="stable")[:top_k]
+        return [
+            {"chunk_id": self.ids[i], "document": self.documents[i], "bm25_score": float(scores[i])}
+            for i in top
+        ]
 
-		if isinstance(input, str):
-			query_tokens = input.lower().split()
-			scores = self.bm25.get_scores(query_tokens)
-			return [[float(s)] for s in scores]
-		else:
-			results = []
-			for query in input:
-				query_tokens = query.lower().split()
-				scores = self.bm25.get_scores(query_tokens)
-				results.append([float(s) for s in scores])
-			return results
 
 
 @dataclass

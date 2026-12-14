@@ -2,7 +2,7 @@ import pytest
 import numpy as np
 import chromadb
 from chromadb.api.types import EmbeddingFunction
-from hybrid_retrieval_engine import HybridRetrievalEngine, RetrievalResult, BM25EmbeddingWrapper
+from rag_attempt1.hybrid_retrieval_engine import HybridRetrievalEngine, RetrievalResult, BM25EmbeddingWrapper
 import uuid
 
 

@@ -2,9 +2,9 @@ import pytest
 import numpy as np
 import chromadb
 from unittest.mock import Mock, patch
-from chunk_inserter import ChunkInserter
-from chunk_embedder import ChunkEmbedder
-from chunk_deduplicator import ChunkDeduplicator
+from rag_attempt1.chunk_inserter import ChunkInserter
+from rag_attempt1.chunk_embedder import ChunkEmbedder
+from rag_attempt1.chunk_deduplicator import ChunkDeduplicator
 from models.models import DocumentChunk
 import uuid
 

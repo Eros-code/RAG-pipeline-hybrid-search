@@ -33,14 +33,12 @@ class DocumentChunk:
 	section_heading: Optional[str] = None
 	chunking_strategy: Optional[str] = None
 	character_count: Optional[int] = None
-	metadata: Optional[dict] = field(default=None)
+	metadata: Optional[dict] = field(default_factory=dict)
 
 	def __post_init__(self):
 		"""Compute character_count and populate metadata dict with chunk info."""
 		if self.character_count is None:
 			self.character_count = len(self.content)
-		if self.metadata is None:
-			self.metadata = {}
 		self.metadata.update({
 			"source": self.source,
 			"chunk_index": self.chunk_index,

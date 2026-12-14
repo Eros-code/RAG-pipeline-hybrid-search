@@ -2,8 +2,8 @@ import chromadb
 import logging
 from typing import Optional
 from models.models import DocumentChunk
-from chunk_embedder import ChunkEmbedder
-from chunk_deduplicator import ChunkDeduplicator
+from rag_attempt1.chunk_embedder import ChunkEmbedder
+from rag_attempt1.chunk_deduplicator import ChunkDeduplicator
 from rank_bm25 import BM25Okapi
 import numpy as np
 

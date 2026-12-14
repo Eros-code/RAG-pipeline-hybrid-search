@@ -6,7 +6,7 @@ from typing import Optional, List
 from bs4 import BeautifulSoup
 from langchain_docling import DoclingLoader
 from langchain_text_splitters import MarkdownHeaderTextSplitter
-from chunking_strategy import ChunkingStrategy
+from rag_attempt1.chunking_strategy import ChunkingStrategy
 
 logger = logging.getLogger(__name__)
 

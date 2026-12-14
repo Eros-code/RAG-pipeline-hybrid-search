@@ -2,7 +2,7 @@ import pytest
 import numpy as np
 import chromadb
 from unittest.mock import Mock
-from chunk_deduplicator import ChunkDeduplicator
+from rag_attempt1.chunk_deduplicator import ChunkDeduplicator
 from models.models import DocumentChunk
 import uuid
 
