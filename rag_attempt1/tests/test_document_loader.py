@@ -1,6 +1,6 @@
 import pytest
 from pathlib import Path
-from document_loader import DocumentLoader, Document
+from rag_attempt1.document_loader import DocumentLoader, Document
 
 
 @pytest.fixture

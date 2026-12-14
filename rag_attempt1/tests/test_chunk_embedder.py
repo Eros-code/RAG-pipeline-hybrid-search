@@ -1,7 +1,7 @@
 import pytest
 import numpy as np
 from unittest.mock import Mock, patch, MagicMock
-from chunk_embedder import ChunkEmbedder
+from rag_attempt1.chunk_embedder import ChunkEmbedder
 from models.models import DocumentChunk
 
 

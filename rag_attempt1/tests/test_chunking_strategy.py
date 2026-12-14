@@ -1,6 +1,6 @@
 import pytest
 from pathlib import Path
-from chunking_strategy import ChunkingStrategy
+from rag_attempt1.chunking_strategy import ChunkingStrategy
 
 @pytest.fixture
 def loader():
