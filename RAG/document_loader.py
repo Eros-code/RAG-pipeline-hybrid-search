@@ -1,18 +1,22 @@
 from pathlib import Path
 from typing import Optional, List
 from langchain_community.document_loaders import (
-    PyPDFLoader, UnstructuredHTMLLoader,
-    TextLoader, UnstructuredMarkdownLoader
+    PyPDFLoader,
+    TextLoader,
 )
 
 def load_document(file_path: str):
     file_extension = Path(file_path).suffix.lower()
+
+    if not Path(file_path).exists():
+        raise FileNotFoundError(f"File not found: {file_path}")
+
     if file_extension == ".pdf":
         return PyPDFLoader(file_path).load()
     elif file_extension == ".html":
-        return UnstructuredHTMLLoader(file_path).load()
+        return TextLoader(file_path, autodetect_encoding=True).load()
     elif file_extension == ".md":
-        return UnstructuredMarkdownLoader(file_path).load()
+        return TextLoader(file_path, autodetect_encoding=True).load()
     elif file_extension == ".txt":
         return TextLoader(file_path).load()
     else:

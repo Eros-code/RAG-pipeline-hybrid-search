@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complex HTML Document - RAG Testing</title>
+</head>
+<body>
+    <header>
+        <h1>Advanced Retrieval-Augmented Generation</h1>
+        <p>A comprehensive guide with special characters: café, naïve, Zürich, 日本語, émojis 🚀✨</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#introduction">Introduction</a></li>
+            <li><a href="#methods">Methods</a></li>
+            <li><a href="#results">Results</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="introduction">
+            <h2>Introduction</h2>
+            <p>This section demonstrates various HTML elements and special character encoding.</p>
+            <blockquote>
+                <p>"The quick brown fox jumps over the lazy dog" - A pangram with mathematical symbols: ∑, ∫, √, π ≈ 3.14159</p>
+            </blockquote>
+        </section>
+
+        <section id="methods">
+            <h2>Methods & Techniques</h2>
+            <ul>
+                <li>Dense vector retrieval (using sentence-transformers)</li>
+                <li>Sparse BM25 retrieval (keyword-based ranking)</li>
+                <li>Hybrid combination: (α × dense + (1-α) × sparse)</li>
+            </ul>
+
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Precision</th>
+                        <th>Recall</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Dense Only</td>
+                        <td>0.87</td>
+                        <td>0.76</td>
+                    </tr>
+                    <tr>
+                        <td>Sparse Only</td>
+                        <td>0.79</td>
+                        <td>0.84</td>
+                    </tr>
+                    <tr>
+                        <td>Hybrid (α=0.5)</td>
+                        <td>0.91</td>
+                        <td>0.88</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="results">
+            <h2>Results & Analysis</h2>
+            <p>Performance metrics show improvement across all measures:</p>
+            <pre><code>
+def hybrid_retrieve(query, dense_results, sparse_results, alpha=0.5):
+    """Combine dense and sparse retrieval results."""
+    combined_scores = {}
+    for doc_id, score in dense_results:
+        combined_scores[doc_id] = alpha * score
+    for doc_id, score in sparse_results:
+        combined_scores[doc_id] = combined_scores.get(doc_id, 0) + (1 - alpha) * score
+    return sorted(combined_scores.items(), key=lambda x: x[1], reverse=True)
+            </code></pre>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 RAG Pipeline. All rights reserved. 🔐</p>
+    </footer>
+</body>
+</html>

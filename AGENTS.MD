@@ -13,7 +13,7 @@ A production-grade Retrieval-Augmented Generation system that ingests a companyâ
 ## Project layout
  
 - `tests/` contains pytest files with pytests for each corresponding python file in root
-- `/` contains runnable python scripts relevant to the RAG application.
+- `RAG/` contains runnable python scripts relevant to the RAG application.
 - `pyproject.toml` contains the list of available dependencies
  
 ## Coding conventions
