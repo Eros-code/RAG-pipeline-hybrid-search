@@ -25,7 +25,7 @@ dependencies = [
     "pandas>=3.0.5",
     "numpy>=2.5.2",
     "sqlalchemy",
-    "unstructured",
+    "unstructured[md]",
     "pyclipper",
     "langchain-docling",
     "langchain-core",
@@ -45,3 +45,8 @@ dependencies = [
     "langchain-chroma>=1.2.0",
     "langchain-huggingface>=1.3.0",
 ]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-s --disable-warnings"

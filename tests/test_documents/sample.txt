@@ -1,0 +1,27 @@
+RAG PIPELINE DOCUMENTATION
+
+This document provides essential information about building production-ready RAG systems.
+
+CORE CONCEPTS
+
+RAG systems combine retrieval and generation for superior accuracy and relevance.
+Hybrid search uses both keyword and semantic search to find the best documents.
+
+SYSTEM ARCHITECTURE
+
+The pipeline consists of multiple stages that process documents efficiently.
+Each stage performs specific transformations on the input data.
+
+IMPLEMENTATION STEPS
+
+Step 1: Load and normalize all documents from various formats.
+Step 2: Create vector embeddings using state-of-the-art models.
+Step 3: Index documents in both keyword and vector databases.
+Step 4: Implement query processing and hybrid search logic.
+Step 5: Set up retrieval augmentation with LLM generation.
+
+PRODUCTION CONSIDERATIONS
+
+Monitor system performance continuously with proper observability.
+Implement caching strategies to reduce latency significantly.
+Use authentication and authorization for secure access.
