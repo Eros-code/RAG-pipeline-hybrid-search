@@ -80,8 +80,6 @@ def test_html_recursive_splitter(loader):
 	docs = recursive_splitter(loader, chunk_size=100, chunk_overlap=20)
 	html_metadata_keys = ["source", "chunking_strategy"]
 
-	print(docs)
-
     # chunk shape:
     # Document(
     #     page_content=''
