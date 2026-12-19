@@ -6,7 +6,7 @@ lint.ignore = ["DTZ001", "DTZ002", "DTZ007", "DTZ005", "E722", "DTZ011", "BLE001
 [project]
 name = "rag-pipeline-hybrid-search"
 version = "1.0.0"
-requires-python = "==3.14.10" # Use python 3.14.10 for compatibility with langchain-docling
+requires-python = "==3.14.11" # Use python 3.14.11 for compatibility with langchain-docling
 description = "Production-ready rag pipeline for hybrid search"
 dependencies = [
     "psycopg2-binary >=2.9.10",
@@ -44,6 +44,8 @@ dependencies = [
     "langchain-openai>=1.8.5",
     "langchain-chroma>=1.2.0",
     "langchain-huggingface>=1.3.0",
+    "qdrant-client>=1.20.1",
+    "langchain-qdrant>=1.1.0",
 ]
 
 [tool.pytest.ini_options]
