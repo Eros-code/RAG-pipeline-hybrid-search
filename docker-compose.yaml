@@ -1,0 +1,49 @@
+services: 
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: qdrant
+    restart: unless-stopped
+    ports:
+      - "6333:6333" # REST API & Web UI Dashboard (http://localhost:6333/dashboard)
+      - "6334:6334" # gRPC API (for high-throughput ingestion)
+    volumes:
+      - qdrant_data:/qdrant/storage
+    configs:
+      - source: qdrant_config
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - internal
+      - bridge
+  python-app:
+    build: .
+    volumes:
+      - ./RAG:/opt/RAG
+    working_dir: /opt/RAG
+    command: ["uv", "run", "--no-sync", "python", "/opt/RAG/initialise_qdrant_index.py"]
+    networks:
+      - internal
+      - bridge
+    environment:
+      - QDRANT_HOST=qdrant
+      - QDRANT_PORT=6333
+    depends_on:
+      - qdrant
+
+networks:
+  internal:
+  bridge:
+    driver: bridge
+
+configs:
+  qdrant_config:
+    content: |
+      log_level: INFO
+
+volumes:
+  qdrant_data:
+  RAG:
