@@ -1,4 +1,4 @@
-from RAG.document_loader import load_document
+from RAG.document_loader import load_document, load_documents_from_folder
 from pathlib import Path
 import pytest
 from langchain_core.documents import Document
@@ -12,6 +12,11 @@ def test_docs_dir():
 def loader(test_docs_dir, file_name):
 	"""Return a document loader for test documents."""
 	return load_document(test_docs_dir / file_name)
+
+@pytest.fixture
+def folder_loader(folder_path):
+	"""Return a document loader for test documents."""
+	return load_documents_from_folder(str(folder_path))
 
 metadata_list = ["source", "page_content"]
 
@@ -89,6 +94,22 @@ def test_load_txt(loader):
 	assert doc is not None
 	assert "sample.txt" in doc.metadata.get("source")
 	assert all(x in metadata_list for x in doc.metadata.keys())
+
+@pytest.mark.parametrize("folder_path", ["tests/test_documents"])
+def test_load_documents_from_folder(folder_loader):
+    """Test loading all documents from a folder."""
+    documents = folder_loader
+    assert documents is not None
+    assert isinstance(documents, list)
+    assert len(documents) > 0
+    for doc in documents:
+        assert isinstance(doc, Document)
+        assert "source" in doc.metadata
+		
+def test_load_nonexistent_folder():
+    """Test loading documents from a nonexistent folder."""
+    with pytest.raises(FileNotFoundError):
+        load_documents_from_folder("tests/nonexistent_folder")
 
 def test_load_nonexistent_file():
 	"""Test loading a nonexistent document."""
