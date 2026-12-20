@@ -5,11 +5,7 @@ from langchain_openai import OpenAIEmbeddings
 from langchain_qdrant import FastEmbedSparse
 import logging
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
-)
-logger = logging.getLogger("initialise_qdrant_index")
+logger = logging.getLogger(__name__)
 
 
 def _create_hybrid_collection_if_not_exists(
@@ -33,6 +29,12 @@ def _create_hybrid_collection_if_not_exists(
                     modifier=models.Modifier.IDF,  # Enables true BM25 IDF weighting
                 )
             },
+        )
+        # Index 'metadata.source' so filtering & deleting by file path is fast
+        client.create_payload_index(
+            collection_name=collection_name,
+            field_name="metadata.source",
+            field_schema=models.PayloadSchemaType.KEYWORD,
         )
     else:
         logger.info(f"Collection '{collection_name}' already exists")
@@ -81,23 +83,3 @@ def initialise_production_qdrant_index(
     except Exception as e:
         logger.error(f"Failed to initialise production Qdrant index: {e}")
         raise
-
-
-if __name__ == "__main__":
-    if os.getenv("QDRANT_ENV") == "production":
-        api_key = os.environ["OPENAI_API_KEY"]
-        model_name = os.getenv("OPENAI_MODEL_NAME", "text-embedding-3-small")
-
-        # Works for both self-hosted prod Docker (url="qdrant")
-        # and Qdrant Cloud (url="https://qdrant.io", api_key=...)
-        client = QdrantClient(
-            url=os.getenv("QDRANT_URL", "http://qdrant"),
-            api_key=os.getenv("QDRANT_API_KEY"),
-        )
-        initialise_production_qdrant_index(
-            client=client,
-            api_key=api_key,
-            model_name=model_name,
-        )
-    else:
-        initialise_local_qdrant_index()

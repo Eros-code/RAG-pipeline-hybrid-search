@@ -1,15 +1,18 @@
 import unicodedata
 
-from langchain_text_splitters import ( 
+from langchain_text_splitters import (
     HTMLSectionSplitter,
     MarkdownHeaderTextSplitter,
     RecursiveCharacterTextSplitter,
     Language,
 )
 import os
+import logging
 
 from langchain_experimental.text_splitter import SemanticChunker
 from langchain_openai import OpenAIEmbeddings
+
+logger = logging.getLogger(__name__)
 
 def semantic_chunker_splitter(documents, api_key: str, model: str = 'text-embedding-3-small'):
     

@@ -24,13 +24,14 @@ services:
     volumes:
       - ./RAG:/opt/RAG
     working_dir: /opt/RAG
-    command: ["uv", "run", "--no-sync", "python", "/opt/RAG/initialise_qdrant_index.py"]
+    command: ["uv", "run", "--no-sync", "python", "/opt/RAG/main.py"]
     networks:
       - internal
       - bridge
     environment:
       - QDRANT_HOST=qdrant
       - QDRANT_PORT=6333
+      - PYTHONUNBUFFERED=1
     depends_on:
       - qdrant
 
